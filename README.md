@@ -1,123 +1,40 @@
-# Control Page
+# Kiosk Control Page
 
-Control Page is a web application built with Next.js 15 and Tailwind CSS, designed to manage and interact with kiosk devices in real-time. It provides a customizable UI, real-time status monitoring, and control functionalities for kiosks.
+**A browser-based control panel for a local kiosk demo.** Enter the host of a test kiosk, perform an on-demand health check, and see the result in a timestamped activity log.
 
-## Table of Contents
+## What works
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Development](#development)
-  - [Production Build](#production-build)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Contributing](#contributing)
-- [License](#license)
+| Control | Behavior |
+| --- | --- |
+| **Ping** | Checks the configured test device's health when pressed. |
+| **Buy SIM** | Sends the single flow supported by the demo API. |
+| **Standardize Information**, **Replace SIM**, **Transfer Ownership** | Visible for context but disabled. No commands are sent from these controls. |
 
-## Features
+The selected host is saved in the current browser. Device status is not polled in the background. This repository contains the control UI, not the kiosk server.
 
-- Kiosk status monitoring with real-time updates
-- Customizable UI components (Badge, Button, Card, Toast, etc.)
-- Easy integration with kiosk backend via `kioskClient`
-- Global state management via custom hooks (`useKiosk`, `useToast`)
-- Responsive design for different screen sizes
-- Built-in logging console
+## Run locally
 
-## Tech Stack
+Use **Node.js 24 LTS** and npm.
 
-- Next.js 15 (App Router)
-- React & TypeScript
-- Tailwind CSS
-- Vercel (for deployment)
-- Custom Hooks & Components
-
-## Project Structure
-
-```
-.
-├── app/                  # Next.js App Router pages and layouts
-│   ├── layout.tsx        # Root layout
-│   ├── page.tsx          # Home page
-│   ├── globals.css       # Global styles
-│   └── kiosk/
-│       └── page.tsx      # Kiosk control page
-├── components/           # Reusable React components
-│   ├── FlowButton.tsx
-│   ├── LogConsole.tsx
-│   └── StatusBadge.tsx
-├── ui/                   # UI primitives (Radix/Headless UI wrappers)
-│   ├── badge.tsx
-│   ├── button.tsx
-│   ├── card.tsx
-│   ├── input.tsx
-│   └── toast.tsx
-│   └── toaster.tsx
-├── hooks/                # Custom React hooks
-│   ├── use-toast.ts
-│   └── useKiosk.ts
-├── lib/                  # Utility libraries
-│   ├── kioskClient.ts    # API client for kiosk backend
-│   └── utils.ts          # Helper functions
-├── types/                # TypeScript interfaces and types
-│   └── kiosk.ts
-├── public/               # Static assets (favicon, fonts)
-├── next.config.mjs       # Next.js configuration
-├── tailwind.config.ts    # Tailwind CSS configuration
-└── package.json
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 24 LTS
-- npm
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/ThanhNg224/control_page.git
-cd control_page
-
-# Install dependencies
+```sh
 npm ci
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the app.
+Open `http://localhost:3000`; the home route redirects to **/kiosk**. To preview the interface, no device is required. To use the controls, you need a reachable, authorized test kiosk that accepts requests from your browser's origin. This demo client uses HTTP on the local network; do not expose it as a production administration surface.
 
-### Production Build
+## Code map
 
-```bash
+- [Kiosk page](app/kiosk/page.tsx) renders the connection form, action buttons, and activity log.
+- [Kiosk hook](hooks/useKiosk.ts) keeps host, status, and log state in the browser.
+- [Client adapter](lib/kioskClient.ts) makes timed health and action requests to the configured device.
+
+## Build and check
+
+```sh
+npm run lint
 npm run build
 npm start
 ```
 
-## Usage
-
-- Navigate to the home page to see a list of kiosks.
-- Click on a kiosk to open the control interface.
-- Ping the configured demo host to view status. Only **Buy SIM** is wired to the current demo API; other buttons are disabled rather than sending that command under a different label.
-- View logs in the **LogConsole** panel.
-- Trigger toast notifications using the built-in toast system.
-
-## Configuration
-
-Enter the local demo kiosk host and port in the control page; it is saved in this browser. The app has no environment-based API URL. Verify the demo UI locally before connecting any real kiosk.
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request.
-
-## License
-
-This project is licensed under the MIT License.
+The last maintenance pass verified clean installation, lint, the production build, and local rendering of both routes, including the three disabled actions. No live kiosk command was sent.
