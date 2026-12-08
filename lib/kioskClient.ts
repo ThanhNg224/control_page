@@ -1,20 +1,40 @@
-export async function pingDevice(host: string): Promise<boolean> {
-  const response = await fetch(`http://${host}/api/health`, {
+const TIMEOUT_MS = 5000
+
+export function kioskOrigin(value: string): string {
+  const host = value.trim()
+  if (!/^(?:\[[0-9a-f:.]+\]|[a-z\d.-]+)(?::\d{1,5})?$/i.test(host)) {
+    throw new Error("Enter a host name or IP address, optionally followed by a port.")
+  }
+
+  try {
+    return new URL(`http://${host}`).origin
+  } catch {
+    throw new Error("Enter a valid host address and port.")
+  }
+}
+
+function requestSignal(signal?: AbortSignal) {
+  const timeout = AbortSignal.timeout(TIMEOUT_MS)
+  return signal ? AbortSignal.any([signal, timeout]) : timeout
+}
+
+export async function pingDevice(host: string, signal?: AbortSignal): Promise<void> {
+  const response = await fetch(`${kioskOrigin(host)}/api/health`, {
     method: "GET",
-    signal: AbortSignal.timeout(5000), // 5 second timeout
+    signal: requestSignal(signal),
+    redirect: "error",
   })
 
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`)
   }
-
-  return true
 }
 
-export async function triggerAction(host: string): Promise<unknown> {
-  const response = await fetch(`http://${host}/api/trigger`, {
+export async function triggerAction(host: string, signal?: AbortSignal): Promise<void> {
+  const response = await fetch(`${kioskOrigin(host)}/api/trigger`, {
     method: "POST",
-    signal: AbortSignal.timeout(5000),
+    signal: requestSignal(signal),
+    redirect: "error",
     headers: {
       "Content-Type": "application/json",
       "X-Token": "DEMO_TOKEN",
@@ -22,11 +42,7 @@ export async function triggerAction(host: string): Promise<unknown> {
     body: JSON.stringify({ action: "START_BUY_SIM" }),
   })
 
-  const responseData = await response.json()
-
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status}: ${JSON.stringify(responseData)}`)
+    throw new Error(`HTTP ${response.status}`)
   }
-
-  return responseData
 }

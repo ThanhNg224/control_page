@@ -11,7 +11,7 @@ import { StatusBadge } from "@/components/StatusBadge"
 import { LogConsole } from "@/components/LogConsole"
 
 export default function KioskControlPage() {
-  const { host, isOnline, isChecking, logs, handleHostChange, handlePingDevice, handleTriggerAction } = useKiosk()
+  const { host, hostError, isOnline, isChecking, isSending, logs, handleHostChange, handlePingDevice, handleTriggerAction } = useKiosk()
 
   const flowButtons = [
     { label: "Buy SIM", icon: CreditCard, onClick: handleTriggerAction },
@@ -32,7 +32,13 @@ export default function KioskControlPage() {
         {/* Connection Section */}
         <Card>
           <CardContent className="p-6 space-y-4">
-            <div className="space-y-2">
+            <form
+              className="space-y-2"
+              onSubmit={(event) => {
+                event.preventDefault()
+                void handlePingDevice()
+              }}
+            >
               <label htmlFor="host" className="text-sm font-medium">
                 Kiosk Device Host
               </label>
@@ -41,16 +47,26 @@ export default function KioskControlPage() {
                   id="host"
                   placeholder="192.168.1.120:8088"
                   value={host}
+                  disabled={isSending}
+                  aria-invalid={Boolean(hostError)}
+                  aria-describedby={hostError ? "host-help host-error" : "host-help"}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   onChange={(e) => handleHostChange(e.target.value)}
                   className="flex-1"
                 />
-                <Button onClick={handlePingDevice} disabled={isChecking} className="min-w-20">
+                <Button type="submit" disabled={isChecking || isSending} className="min-w-20">
                   {isChecking ? "Pinging..." : "Ping"}
                 </Button>
               </div>
-            </div>
+              <p id="host-help" className="text-sm text-muted-foreground">
+                Use a test kiosk host or IP address, with an optional port.
+              </p>
+              {hostError && <p id="host-error" role="alert" className="text-sm text-destructive">{hostError}</p>}
+            </form>
 
-            <StatusBadge isOnline={isOnline} />
+            <StatusBadge isOnline={isOnline} isChecking={isChecking} />
           </CardContent>
         </Card>
 
@@ -62,6 +78,7 @@ export default function KioskControlPage() {
               label={button.label}
               icon={button.icon}
               onClick={button.onClick}
+              busy={Boolean(button.onClick) && isSending}
             />
           ))}
         </div>

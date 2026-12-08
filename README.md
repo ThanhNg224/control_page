@@ -10,7 +10,7 @@
 | **Buy SIM** | Sends the single flow supported by the demo API. |
 | **Standardize Information**, **Replace SIM**, **Transfer Ownership** | Visible for context but disabled. No commands are sent from these controls. |
 
-The selected host is saved in the current browser. Device status is not polled in the background. This repository contains the control UI, not the kiosk server.
+The selected host is saved in the current browser when storage is available. Editing it clears the old device status. The log keeps the most recent 100 entries. Device status is not polled in the background. This repository contains the control UI, not the kiosk server.
 
 ## Run locally
 
@@ -32,6 +32,7 @@ Open `http://localhost:3000`; the home route redirects to **/kiosk**. To preview
 ## Build and check
 
 ```sh
+npm test
 npm run lint
 npm run build
 npm start
