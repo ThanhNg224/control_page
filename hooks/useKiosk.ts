@@ -69,7 +69,8 @@ export function useKiosk() {
     }
   }
 
-  const handleTriggerAction = async (actionLabel: string) => {
+  const handleTriggerAction = async () => {
+    const actionLabel = "Buy SIM"
     if (!host.trim()) {
       toast({
         title: "Error",
@@ -82,7 +83,7 @@ export function useKiosk() {
     addLog(`Triggering action: ${actionLabel}`, "info")
 
     try {
-      const responseData = await triggerAction(host, actionLabel)
+      const responseData = await triggerAction(host)
       addLog(`✓ ${actionLabel} success: ${JSON.stringify(responseData)}`, "success")
       toast({
         title: "Success",

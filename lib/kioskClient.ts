@@ -11,9 +11,10 @@ export async function pingDevice(host: string): Promise<boolean> {
   return true
 }
 
-export async function triggerAction(host: string, actionLabel: string): Promise<any> {
+export async function triggerAction(host: string): Promise<unknown> {
   const response = await fetch(`http://${host}/api/trigger`, {
     method: "POST",
+    signal: AbortSignal.timeout(5000),
     headers: {
       "Content-Type": "application/json",
       "X-Token": "DEMO_TOKEN",

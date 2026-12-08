@@ -1,6 +1,6 @@
 # Control Page
 
-Control Page is a web application built with Next.js 13 and Tailwind CSS, designed to manage and interact with kiosk devices in real-time. It provides a customizable UI, real-time status monitoring, and control functionalities for kiosks.
+Control Page is a web application built with Next.js 15 and Tailwind CSS, designed to manage and interact with kiosk devices in real-time. It provides a customizable UI, real-time status monitoring, and control functionalities for kiosks.
 
 ## Table of Contents
 
@@ -28,7 +28,7 @@ Control Page is a web application built with Next.js 13 and Tailwind CSS, design
 
 ## Tech Stack
 
-- Next.js 13 (App Router)
+- Next.js 15 (App Router)
 - React & TypeScript
 - Tailwind CSS
 - Vercel (for deployment)
@@ -73,28 +73,24 @@ Control Page is a web application built with Next.js 13 and Tailwind CSS, design
 
 ### Prerequisites
 
-- Node.js >= 18.x
-- npm or yarn
+- Node.js 24 LTS
+- npm
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/control_page.git
+git clone https://github.com/ThanhNg224/control_page.git
 cd control_page
 
 # Install dependencies
-npm install
-# or
-yarn
+npm ci
 ```
 
 ### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see the app.
@@ -110,16 +106,13 @@ npm start
 
 - Navigate to the home page to see a list of kiosks.
 - Click on a kiosk to open the control interface.
-- Use the **FlowButton** and **StatusBadge** components to send commands and view status.
+- Ping the configured demo host to view status. Only **Buy SIM** is wired to the current demo API; other buttons are disabled rather than sending that command under a different label.
 - View logs in the **LogConsole** panel.
 - Trigger toast notifications using the built-in toast system.
 
 ## Configuration
 
-- Update environment variables in `.env.local` as needed:
-  ```
-  NEXT_PUBLIC_API_URL=https://api.your-domain.com
-  ```
+Enter the local demo kiosk host and port in the control page; it is saved in this browser. The app has no environment-based API URL. Verify the demo UI locally before connecting any real kiosk.
 
 ## Contributing
 

@@ -14,7 +14,7 @@ export default function KioskControlPage() {
   const { host, isOnline, isChecking, logs, handleHostChange, handlePingDevice, handleTriggerAction } = useKiosk()
 
   const flowButtons = [
-    { label: "Buy SIM", icon: CreditCard },
+    { label: "Buy SIM", icon: CreditCard, onClick: handleTriggerAction },
     { label: "Standardize Information", icon: FileText },
     { label: "Replace SIM", icon: RefreshCw },
     { label: "Transfer Ownership", icon: ArrowRightLeft },
@@ -61,7 +61,7 @@ export default function KioskControlPage() {
               key={button.label}
               label={button.label}
               icon={button.icon}
-              onClick={() => handleTriggerAction(button.label)}
+              onClick={button.onClick}
             />
           ))}
         </div>

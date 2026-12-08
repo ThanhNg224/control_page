@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react"
 export interface FlowButtonProps {
   label: string
   icon: LucideIcon
-  onClick: () => void
+  onClick?: () => void
 }
 
 export interface LogEntry {
